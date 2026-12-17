@@ -69,6 +69,7 @@ const availableFiles: Record<string, { name: string; path: string }[]> = {
     { name: "Agosto", path: "/BASES/2026/AGOSTO/agosto.xlsx" },
     { name: "Septiembre", path: "/BASES/2026/SEPTIEMBRE/septiembre.xlsx" },
     { name: "Octubre", path: "/BASES/2026/OCTUBRE/octubre.xlsx" },
+    { name: "Noviembre", path: "/BASES/2026/NOVIEMBRE/noviembre.xlsx" },
   ],
 };
 

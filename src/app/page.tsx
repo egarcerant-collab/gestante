@@ -120,6 +120,7 @@ const availableFiles = {
     "AGOSTO": "/BASES/2026/AGOSTO/agosto.xlsx",
     "SEPTIEMBRE": "/BASES/2026/SEPTIEMBRE/septiembre.xlsx",
     "OCTUBRE": "/BASES/2026/OCTUBRE/octubre.xlsx",
+    "NOVIEMBRE": "/BASES/2026/NOVIEMBRE/noviembre.xlsx",
   },
 };
 
