@@ -1121,6 +1121,7 @@ export default function KpiPage() {
 
         const selectedMonthNumberKpi = monthNameToNumber[selectedMonth?.toUpperCase?.()?.trim() || ''] ?? -1;
         const yearNumberKpi = parseInt(selectedYear || "0", 10);
+        const usarNuevoLabFinal = metodoNuevoLab(selectedMonthNumberKpi);
 
         let captacionCount = 0;
         let controlCount = 0;
@@ -1269,7 +1270,6 @@ export default function KpiPage() {
           }
         });
 
-        const usarNuevoLabFinal = metodoNuevoLab(selectedMonthNumberKpi);
         const examenesVihCompletos = usarNuevoLabFinal ? sinDatosVihCount : totalRegistros - sinDatosVihCount;
         const examenesSifilisCompletos = usarNuevoLabFinal ? sinDatosSifilisCount : totalRegistros - sinDatosSifilisCount;
         const toxoplasmaValidos = usarNuevoLabFinal ? sinDatosToxoplasmaCount : totalRegistros - sinDatosToxoplasmaCount;
