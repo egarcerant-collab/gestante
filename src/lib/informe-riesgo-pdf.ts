@@ -307,8 +307,17 @@ export async function generarInformePDF(
   const docDefinition = buildDocDefinition(datos, resolvedImages);
   
   if (obtenerBlob) {
-    return new Promise<Blob>((resolve) => {
-      pdfMake.createPdf(docDefinition).getBlob((blob: Blob) => resolve(blob));
+    return new Promise<Blob>((resolve, reject) => {
+      try {
+        pdfMake.createPdf(docDefinition).getBase64((data: string) => {
+          try {
+            const bytes = atob(data);
+            const arr = new Uint8Array(bytes.length);
+            for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+            resolve(new Blob([arr], { type: 'application/pdf' }));
+          } catch (e) { reject(e); }
+        });
+      } catch (e) { reject(e); }
     });
   } else {
     pdfMake.createPdf(docDefinition).download(nombre);

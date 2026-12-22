@@ -1007,6 +1007,15 @@ export default function KpiPage() {
         if (!seen.has(key)) { seen.add(key); combos.push(fd); }
       }
 
+      if (combos.length === 0) {
+        setError("No hay IPS para generar PDFs. Verifique que se calcularon los indicadores y que los departamentos seleccionados tienen datos.");
+        setIsLoading(false);
+        setPendingPdfAction(null);
+        return;
+      }
+
+      const pdfErrors: string[] = [];
+      let pdfCount = 0;
       for (const { dept, muni, ips } of combos) {
         try {
           const kpiDataForCombo = await calculateKpiForFilter(dept, muni, ips);
@@ -1017,10 +1026,22 @@ export default function KpiPage() {
             const safe = (s: string) => s.replace(/[^a-zA-Z0-9_\-]/g, '_').replace(/_+/g, '_');
             const fileName = `${safe(dept)}_${safe(muni)}_${safe(ips)}_${selectedYear}.pdf`;
             zip.file(fileName, blob);
+            pdfCount++;
+          } else {
+            pdfErrors.push(`${ips}: blob vacío`);
           }
         } catch (pdfError) {
+          const msg = pdfError instanceof Error ? pdfError.message : String(pdfError);
           console.error(`Error generando PDF para ${dept}/${muni}/${ips}:`, pdfError);
+          pdfErrors.push(`${ips}: ${msg}`);
         }
+      }
+
+      if (pdfCount === 0) {
+        setError(`No se pudo generar ningún PDF. Error: ${pdfErrors[0] || 'desconocido'}`);
+        setIsLoading(false);
+        setPendingPdfAction(null);
+        return;
       }
 
       zip.generateAsync({ type: "blob" }).then(content => {
